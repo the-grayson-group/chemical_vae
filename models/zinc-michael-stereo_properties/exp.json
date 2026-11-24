@@ -1,7 +1,7 @@
 {
   "name": "zinc_prop",
   "MAX_LEN": 100,
-  "data_file": "ZINC_Michael_canon.csv.gz",
+  "data_file": "ZINC_Michael_canon_stereo.csv.gz",
   "char_file": "zinc.json",
   "encoder_weights_file": "zinc_encoder.h5",
   "decoder_weights_file": "zinc_decoder.h5",
