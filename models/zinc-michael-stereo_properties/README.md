@@ -1,5 +1,5 @@
 Important note:
-You must add the `ZINC_Michael_canon.csv.gz` file from https://github.com//the-grayson-group/ZINC-Michael_generative to this directory (this is a private repository that stores training data)
+You must add the `ZINC_Michael_canon_stereo.csv.gz` file from https://github.com//the-grayson-group/ZINC-Michael_generative to this directory (this is a private repository that stores training data)
 
 To run chemvae training:  
 (1st activate chemvae environment)  
