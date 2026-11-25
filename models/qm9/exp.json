@@ -1,6 +1,6 @@
 {
   "name": "qm9",
-  "MAX_LEN": 34,
+  "MAX_LEN": 43,
   "data_file": "qm9.csv",
   "char_file": "qm9.json",
   "encoder_weights_file": "qm9_encoder.h5",

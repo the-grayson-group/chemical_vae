@@ -1,0 +1,57 @@
+Using hyper-parameters:
+MAX_LEN                   - 43          
+data_file                 - qm9_val_dedup.csv
+char_file                 - lohc.json   
+fixed_epsilon             - True        
+encoder_weights_file      - pretrained_encoder.h5
+decoder_weights_file      - pretrained_decoder.h5
+checkpoint_path           - checkpoints 
+test_idx_file             - test_idx.npy
+history_file              - history.csv 
+split_file                - training_sets_qm9.csv
+do_prop_pred              - False       
+PADDING                   - right       
+RAND_SEED                 - 42          
+epochs                    - 70          
+vae_annealer_start        - 29          
+dropout_rate_mid          - 0.08283292970479479
+anneal_sigmod_slope       - 0.5106654305791392
+recurrent_dim             - 488         
+batch_size                - 128         
+lr                        - 0.00039192162392520126
+hidden_dim                - 128         
+tgru_dropout              - 0.19617749608323892
+hg_growth_factor          - 1.2281884874932403
+middle_layer              - 1           
+momentum                  - 0.9717090063868801
+conv_dim_depth            - 5           
+conv_d_growth_factor      - 0.5         
+conv_dim_width            - 6           
+conv_w_growth_factor      - 0.85        
+verbose_print             - 2           
+rest of parameters are set as default
+All params: {'reload_model': False, 'prev_epochs': 0, 'batch_size': 128, 'epochs': 70, 'val_split': 0.1, 'loss': 'categorical_crossentropy', 'batchnorm_conv': True, 'conv_activation': 'tanh', 'conv_depth': 4, 'conv_dim_depth': 5, 'conv_dim_width': 6, 'conv_d_growth_factor': 0.5, 'conv_w_growth_factor': 0.85, 'gru_depth': 4, 'rnn_activation': 'tanh', 'recurrent_dim': 488, 'do_tgru': True, 'terminal_GRU_implementation': 0, 'tgru_dropout': 0.19617749608323892, 'temperature': 1.0, 'hg_growth_factor': 1.2281884874932403, 'hidden_dim': 128, 'middle_layer': 1, 'dropout_rate_mid': 0.08283292970479479, 'batchnorm_mid': True, 'activation': 'tanh', 'lr': 0.00039192162392520126, 'momentum': 0.9717090063868801, 'optim': 'adam', 'vae_annealer_start': 29, 'batchnorm_vae': False, 'vae_activation': 'tanh', 'xent_loss_weight': 1.0, 'kl_loss_weight': 1.0, 'anneal_sigmod_slope': 0.5106654305791392, 'freeze_logvar_layer': False, 'freeze_offset': 1, 'do_prop_pred': False, 'prop_pred_depth': 3, 'prop_hidden_dim': 36, 'prop_growth_factor': 0.8, 'prop_pred_activation': 'tanh', 'reg_prop_pred_loss': 'mse', 'logit_prop_pred_loss': 'binary_crossentropy', 'prop_pred_loss_weight': 0.5, 'prop_pred_dropout': 0.0, 'prop_batchnorm': True, 'verbose_print': 2, 'MAX_LEN': 43, 'data_file': 'qm9_val_dedup.csv', 'char_file': 'lohc.json', 'fixed_epsilon': 'True', 'encoder_weights_file': 'pretrained_encoder.h5', 'decoder_weights_file': 'pretrained_decoder.h5', 'checkpoint_path': 'checkpoints', 'test_idx_file': 'test_idx.npy', 'history_file': 'history.csv', 'split_file': 'training_sets_qm9.csv', 'PADDING': 'right', 'RAND_SEED': 42}
+Training set size is 122475
+first smiles: " O=C1Cc2[nH]ccc2N1 "
+total chars: 33
+Vectorization...
+Total Data size 122475
+1st: Shape of train_idx: (110208,), max of train_idx: 122474; shape of test_idx: (12267,), max of test_idx: 122455.
+Fixed split: dropped 107 training molecules to get full batches of 128.
+Fixed split: 122368 training and 0 validation molecules.
+Traceback (most recent call last):
+  File "/home/jw4059/.conda/envs/chemvae_tf2/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/jw4059/.conda/envs/chemvae_tf2/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/mnt/jw4059-XDrive/Chemistry/ResearchProjects/MNGrayson/UR_data/26-27/Joe_Westwood/chemical_vae/chemvae/train_vae.py", line 430, in <module>
+    main_no_prop(params)
+  File "/mnt/jw4059-XDrive/Chemistry/ResearchProjects/MNGrayson/UR_data/26-27/Joe_Westwood/chemical_vae/chemvae/train_vae.py", line 247, in main_no_prop
+    X_train, X_test = vectorize_data(params)
+  File "/mnt/jw4059-XDrive/Chemistry/ResearchProjects/MNGrayson/UR_data/26-27/Joe_Westwood/chemical_vae/chemvae/train_vae.py", line 139, in vectorize_data
+    print(f'2nd: Shape of train_idx: {train_idx.shape}, max of train_idx: {np.max(train_idx)}; shape of test_idx: {test_idx.shape}, max of test_idx: {np.max(test_idx)}.')
+  File "/home/jw4059/.conda/envs/chemvae_tf2/lib/python3.10/site-packages/numpy/core/fromnumeric.py", line 2810, in max
+    return _wrapreduction(a, np.maximum, 'max', axis, None, out,
+  File "/home/jw4059/.conda/envs/chemvae_tf2/lib/python3.10/site-packages/numpy/core/fromnumeric.py", line 88, in _wrapreduction
+    return ufunc.reduce(obj, axis, dtype, out, **passkwargs)
+ValueError: zero-size array to reduction operation maximum which has no identity

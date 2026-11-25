@@ -19,7 +19,7 @@
   "ENC_DEC_TEST": false,
   "PADDING": "right",
   "RAND_SEED": 42,
-  "epochs": 70,
+  "epochs": 85,
   "vae_annealer_start": 29,
   "dropout_rate_mid": 0.082832929704794792,
   "anneal_sigmod_slope": 0.51066543057913916,

@@ -18,7 +18,8 @@ tf.disable_v2_behavior()
 #
 # import os
 # os.environ['CUDA_VISIBLE_DEVICES'] = '{}'.format(gpu_free_number)
-
+from .split_utils import load_fixed_split
+from pathlib import Path
 import argparse
 import numpy as np
 # import tensorflow as tf
@@ -109,7 +110,7 @@ def vectorize_data(params):
                              'PADDING'], CHAR_INDICES, NCHARS)
 
     print('Total Data size', X.shape[0])
-    if np.shape(X)[0] % params['batch_size'] != 0:
+    if 'split_file' not in params and np.shape(X)[0] % params['batch_size'] != 0:
         X = X[:np.shape(X)[0] // params['batch_size']
               * params['batch_size']]
         if params['do_prop_pred']:
@@ -132,10 +133,13 @@ def vectorize_data(params):
             params['batch_size']
 
     train_idx, test_idx = rand_idx[: int(num_train)], rand_idx[int(num_train):]
-
+    print(f'1st: Shape of train_idx: {train_idx.shape}, max of train_idx: {np.max(train_idx)}; shape of test_idx: {test_idx.shape}, max of test_idx: {np.max(test_idx)}.')
+    if 'split_file' in params.keys():
+        train_idx, test_idx = load_fixed_split(params['split_file'], smiles, params['batch_size'])
+    print(f'2nd: Shape of train_idx: {train_idx.shape}, max of train_idx: {np.max(train_idx)}; shape of test_idx: {test_idx.shape}, max of test_idx: {np.max(test_idx)}.')
     if 'test_idx_file' in params.keys():
         np.save(params['test_idx_file'], test_idx)
-
+    print(f'Shape of X: {X.shape}')
     X_train, X_test = X[train_idx], X[test_idx]
     print('shape of input vector : {}', np.shape(X_train))
     print('Training set size is {}, after filtering to max length of {}'.format(
@@ -275,6 +279,12 @@ def main_no_prop(params):
     model_test_targets = {'x_pred':X_test,
         'z_mean_log_var':np.ones((np.shape(X_test)[0], params['hidden_dim'] * 2))}
 
+    if 'checkpoint_path' in params.keys():
+            check_dir = Path(params["checkpoint_path"])
+            check_dir.mkdir(mode=0o775,parents=True,exist_ok=True)
+            callbacks.append(mol_cb.EncoderDecoderCheckpoint(encoder, decoder,
+                                                             params=params, save_best_only=False))
+
     AE_only_model.compile(loss=model_losses,
         loss_weights=[xent_loss_weight,
           kl_loss_var],
@@ -366,6 +376,8 @@ def main_property_run(params):
     keras_verbose = params['verbose_print']
 
     if 'checkpoint_path' in params.keys():
+        check_dir = Path(paras["checkpoint_path"])
+        out_dir.mkdir(mode=0o775,parents=True,exist_ok=True)
         callbacks.append(mol_cb.EncoderDecoderCheckpoint(encoder, decoder,
                 params=params, prop_pred_model = property_predictor, save_best_only=False))
 
