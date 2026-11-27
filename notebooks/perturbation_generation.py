@@ -126,7 +126,7 @@ def property_update(candidates_df):
         property_updated_df (Pandas.DataFrame): the same columns as candidates_df plus "n_H2" and "pwt_H2".
     """
     # Create the h_rich_smiles from the h_lean_smiles
-    atomic_numbers = [6, 7, 8] # Reduce bonds between C, O, N
+    atomic_numbers = [6, 7, 8, 15, 16] # Reduce bonds between C, O, N
     for idx, row in candidates_df.iterrows():
         if row["generated_smiles"]:
             h_lean_smiles = row["generated_smiles"]
@@ -136,13 +136,10 @@ def property_update(candidates_df):
             Chem.Kekulize(mol, clearAromaticFlags=True)
 
             # Find the number of H atoms in the h_lean
-            n_heavy= mol.GetNumAtoms()
-            mol_with_H = Chem.AddHs(mol)
-            n_lean_with_H = mol_with_H.GetNumAtoms()
-            nH_lean = n_lean_with_H - n_heavy
+            nH_lean = mol.GetNumAtoms(onlyExplicit=False) - mol.GetNumHeavyAtoms()
 
             # Find the molecular weight of h_lean
-            mw_lean = Descriptors.MolWt(mol_with_H)
+            mw_lean = Descriptors.MolWt(mol)
 
             # Convert double bonds between chosen elements to single bonds
             if mol:
@@ -156,11 +153,8 @@ def property_update(candidates_df):
                 print(f'Could not initialise molecule: {h_lean_smiles}.')
 
             # Find the number of H atoms in the h_rich
-            # This can require two rounds of Chem.AddHs()
-            hydrogenated = Chem.AddHs(mol)
-            h_rich = Chem.AddHs(hydrogenated)
-            n_rich_with_H = h_rich.GetNumAtoms()
-            nH_rich = n_rich_with_H - n_heavy
+            rich_with_H = Chem.AddHs(mol)
+            nH_rich = rich_with_H.GetNumAtoms(onlyExplicit=False) - rich_with_H.GetNumHeavyAtoms()
             Chem.SanitizeMol(mol)
             h_rich_smiles = Chem.MolToSmiles(mol)
 
