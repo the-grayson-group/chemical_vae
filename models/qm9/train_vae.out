@@ -1,10 +1,10 @@
 Using hyper-parameters:
 name                      - qm9         
-MAX_LEN                   - 34          
-data_file                 - qm9.csv     
-char_file                 - qm9.json    
-encoder_weights_file      - qm9_encoder.h5
-decoder_weights_file      - qm9_decoder.h5
+MAX_LEN                   - 43          
+data_file                 - qm9_val_dedup.csv
+char_file                 - lohc.json   
+encoder_weights_file      - qm9_encoder_ID2.h5
+decoder_weights_file      - qm9_decoder_ID2.h5
 test_idx_file             - test_idx.npy
 history_file              - history.csv 
 do_prop_pred              - False       
@@ -12,12 +12,12 @@ TRAIN_MODEL               - True
 ENC_DEC_TEST              - False       
 PADDING                   - right       
 RAND_SEED                 - 42          
-epochs                    - 85          
-vae_annealer_start        - 29          
+epochs                    - 30          
+vae_annealer_start        - 12          
 dropout_rate_mid          - 0.08283292970479479
-anneal_sigmod_slope       - 0.5106654305791392
+anneal_sigmod_slope       - 0.22        
 recurrent_dim             - 488         
-batch_size                - 126         
+batch_size                - 64          
 lr                        - 0.00039192162392520126
 hidden_dim                - 156         
 tgru_dropout              - 0.19617749608323892
@@ -29,274 +29,114 @@ conv_d_growth_factor      - 0.5
 conv_dim_width            - 6           
 conv_w_growth_factor      - 0.85        
 verbose_print             - 2           
+load_gen                  - False       
+load_prop                 - False       
 rest of parameters are set as default
-All params: {'reload_model': False, 'prev_epochs': 0, 'batch_size': 126, 'epochs': 85, 'val_split': 0.1, 'loss': 'categorical_crossentropy', 'batchnorm_conv': True, 'conv_activation': 'tanh', 'conv_depth': 4, 'conv_dim_depth': 5, 'conv_dim_width': 6, 'conv_d_growth_factor': 0.5, 'conv_w_growth_factor': 0.85, 'gru_depth': 4, 'rnn_activation': 'tanh', 'recurrent_dim': 488, 'do_tgru': True, 'terminal_GRU_implementation': 0, 'tgru_dropout': 0.19617749608323892, 'temperature': 1.0, 'hg_growth_factor': 1.2281884874932403, 'hidden_dim': 156, 'middle_layer': 1, 'dropout_rate_mid': 0.08283292970479479, 'batchnorm_mid': True, 'activation': 'tanh', 'lr': 0.00039192162392520126, 'momentum': 0.9717090063868801, 'optim': 'adam', 'vae_annealer_start': 29, 'batchnorm_vae': False, 'vae_activation': 'tanh', 'xent_loss_weight': 1.0, 'kl_loss_weight': 1.0, 'anneal_sigmod_slope': 0.5106654305791392, 'freeze_logvar_layer': False, 'freeze_offset': 1, 'do_prop_pred': False, 'prop_pred_depth': 3, 'prop_hidden_dim': 36, 'prop_growth_factor': 0.8, 'prop_pred_activation': 'tanh', 'reg_prop_pred_loss': 'mse', 'logit_prop_pred_loss': 'binary_crossentropy', 'prop_pred_loss_weight': 0.5, 'prop_pred_dropout': 0.0, 'prop_batchnorm': True, 'verbose_print': 2, 'name': 'qm9', 'MAX_LEN': 34, 'data_file': 'qm9.csv', 'char_file': 'qm9.json', 'encoder_weights_file': 'qm9_encoder.h5', 'decoder_weights_file': 'qm9_decoder.h5', 'test_idx_file': 'test_idx.npy', 'history_file': 'history.csv', 'TRAIN_MODEL': True, 'ENC_DEC_TEST': False, 'PADDING': 'right', 'RAND_SEED': 42}
-Training set size is 123102
+All params: {'reload_model': False, 'prev_epochs': 0, 'batch_size': 64, 'epochs': 30, 'val_split': 0.1, 'loss': 'categorical_crossentropy', 'batchnorm_conv': True, 'conv_activation': 'tanh', 'conv_depth': 4, 'conv_dim_depth': 5, 'conv_dim_width': 6, 'conv_d_growth_factor': 0.5, 'conv_w_growth_factor': 0.85, 'gru_depth': 4, 'rnn_activation': 'tanh', 'recurrent_dim': 488, 'do_tgru': True, 'terminal_GRU_implementation': 0, 'tgru_dropout': 0.19617749608323892, 'temperature': 1.0, 'hg_growth_factor': 1.2281884874932403, 'hidden_dim': 156, 'middle_layer': 1, 'dropout_rate_mid': 0.08283292970479479, 'batchnorm_mid': True, 'activation': 'tanh', 'lr': 0.00039192162392520126, 'momentum': 0.9717090063868801, 'optim': 'adam', 'vae_annealer_start': 12, 'batchnorm_vae': False, 'vae_activation': 'tanh', 'xent_loss_weight': 1.0, 'kl_loss_weight': 1.0, 'anneal_sigmod_slope': 0.22, 'freeze_logvar_layer': False, 'freeze_offset': 1, 'do_prop_pred': False, 'prop_pred_depth': 3, 'prop_hidden_dim': 36, 'prop_growth_factor': 0.8, 'prop_pred_activation': 'tanh', 'reg_prop_pred_loss': 'mse', 'logit_prop_pred_loss': 'binary_crossentropy', 'prop_pred_loss_weight': 0.5, 'prop_pred_dropout': 0.0, 'prop_batchnorm': True, 'verbose_print': 2, 'name': 'qm9', 'MAX_LEN': 43, 'data_file': 'qm9_val_dedup.csv', 'char_file': 'lohc.json', 'encoder_weights_file': 'qm9_encoder_ID2.h5', 'decoder_weights_file': 'qm9_decoder_ID2.h5', 'test_idx_file': 'test_idx.npy', 'history_file': 'history.csv', 'TRAIN_MODEL': True, 'ENC_DEC_TEST': False, 'PADDING': 'right', 'RAND_SEED': 42, 'load_gen': False, 'load_prop': False}
+Training set size is 122475
 first smiles: " O=C1Cc2[nH]ccc2N1 "
 total chars: 22
 Vectorization...
-Total Data size 123102
-shape of input vector : {} (110754, 34, 22)
-Training set size is (110754, 34, 22), after filtering to max length of 34
-Train on 110754 samples, validate on 12348 samples
-Current vae annealer weight is 3.701720805095644e-07
-Epoch 1/85
+Total Data size 122475
+1st: Shape of train_idx: (110144,), max of train_idx: 122431; shape of test_idx: (12288,), max of test_idx: 122412.
+2nd: Shape of train_idx: (110144,), max of train_idx: 122431; shape of test_idx: (12288,), max of test_idx: 122412.
+Shape of X: (122432, 43, 22)
+shape of input vector : {} (110144, 43, 22)
+Training set size is (110144, 43, 22), after filtering to max length of 43
+Model: "model"
+__________________________________________________________________________________________________
+ Layer (type)                Output Shape                 Param #   Connected to                  
+==================================================================================================
+ input_molecule_smi (InputL  [(None, 43, 22)]             0         []                            
+ ayer)                                                                                            
+                                                                                                  
+ encoder (Functional)        [(None, 156),                30537     ['input_molecule_smi[0][0]']  
+                              (None, 156)]                                                        
+                                                                                                  
+ z_log_var_sample (Dense)    (None, 156)                  24492     ['encoder[0][1]']             
+                                                                                                  
+ lambda (Lambda)             (None, 156)                  0         ['encoder[0][0]',             
+                                                                     'z_log_var_sample[0][0]']    
+                                                                                                  
+ decoder (Functional)        (None, None, 22)             3864284   ['lambda[0][0]',              
+                                                                     'input_molecule_smi[0][0]']  
+                                                                                                  
+ x_pred (Lambda)             (None, None, 22)             0         ['decoder[0][0]']             
+                                                                                                  
+ z_mean_log_var (Concatenat  (None, 312)                  0         ['encoder[0][0]',             
+ e)                                                                  'z_log_var_sample[0][0]']    
+                                                                                                  
+==================================================================================================
+Total params: 3919313 (14.95 MB)
+Trainable params: 3918679 (14.95 MB)
+Non-trainable params: 634 (2.48 KB)
+__________________________________________________________________________________________________
+AE model only summary: None
+Train on 110144 samples, validate on 12288 samples
+Current vae annealer weight is 0.06660803557509065
+Epoch 1/30
 /home/jw4059/.conda/envs/chemvae_tf2/lib/python3.10/site-packages/keras/src/engine/training_v1.py:2335: UserWarning: `Model.state_updates` will be removed in a future version. This property should not be used in TensorFlow 2.0, as `updates` are applied automatically.
   updates = self.state_updates
-110754/110754 - 155s - loss: 1.3624 - x_pred_loss: 1.3624 - z_mean_log_var_loss: 1.0060 - x_pred_categorical_accuracy: 0.5794 - x_pred_vae_anneal_metric: 3.7017e-07 - val_loss: 8.2655 - val_x_pred_loss: 8.2655 - val_z_mean_log_var_loss: 0.9585 - val_x_pred_categorical_accuracy: 0.4872 - val_x_pred_vae_anneal_metric: 3.7017e-07 - 155s/epoch - 1ms/sample
-Current vae annealer weight is 6.168544915222557e-07
-Epoch 2/85
-110754/110754 - 145s - loss: 0.7945 - x_pred_loss: 0.7945 - z_mean_log_var_loss: 1.1072 - x_pred_categorical_accuracy: 0.7432 - x_pred_vae_anneal_metric: 6.1685e-07 - val_loss: 5.7030 - val_x_pred_loss: 5.7030 - val_z_mean_log_var_loss: 1.0301 - val_x_pred_categorical_accuracy: 0.6462 - val_x_pred_vae_anneal_metric: 6.1685e-07 - 145s/epoch - 1ms/sample
-Current vae annealer weight is 1.0279257166985964e-06
-Epoch 3/85
-110754/110754 - 150s - loss: 0.5580 - x_pred_loss: 0.5580 - z_mean_log_var_loss: 1.1225 - x_pred_categorical_accuracy: 0.8108 - x_pred_vae_anneal_metric: 1.0279e-06 - val_loss: 4.7153 - val_x_pred_loss: 4.7153 - val_z_mean_log_var_loss: 1.0187 - val_x_pred_categorical_accuracy: 0.7075 - val_x_pred_vae_anneal_metric: 1.0279e-06 - 150s/epoch - 1ms/sample
-Current vae annealer weight is 1.7129339319420572e-06
-Epoch 4/85
-110754/110754 - 152s - loss: 0.4569 - x_pred_loss: 0.4569 - z_mean_log_var_loss: 1.0779 - x_pred_categorical_accuracy: 0.8430 - x_pred_vae_anneal_metric: 1.7129e-06 - val_loss: 3.9868 - val_x_pred_loss: 3.9868 - val_z_mean_log_var_loss: 0.9818 - val_x_pred_categorical_accuracy: 0.7527 - val_x_pred_vae_anneal_metric: 1.7129e-06 - 152s/epoch - 1ms/sample
-Current vae annealer weight is 2.854429330962736e-06
-Epoch 5/85
-110754/110754 - 151s - loss: 0.3896 - x_pred_loss: 0.3896 - z_mean_log_var_loss: 1.0170 - x_pred_categorical_accuracy: 0.8644 - x_pred_vae_anneal_metric: 2.8544e-06 - val_loss: 3.6048 - val_x_pred_loss: 3.6048 - val_z_mean_log_var_loss: 0.9287 - val_x_pred_categorical_accuracy: 0.7764 - val_x_pred_vae_anneal_metric: 2.8544e-06 - 151s/epoch - 1ms/sample
-Current vae annealer weight is 4.756611131108824e-06
-Epoch 6/85
-110754/110754 - 151s - loss: 0.3412 - x_pred_loss: 0.3412 - z_mean_log_var_loss: 0.9437 - x_pred_categorical_accuracy: 0.8798 - x_pred_vae_anneal_metric: 4.7566e-06 - val_loss: 3.1780 - val_x_pred_loss: 3.1780 - val_z_mean_log_var_loss: 0.8537 - val_x_pred_categorical_accuracy: 0.8028 - val_x_pred_vae_anneal_metric: 4.7566e-06 - 151s/epoch - 1ms/sample
-Current vae annealer weight is 7.926390233964058e-06
-Epoch 7/85
-110754/110754 - 153s - loss: 0.3078 - x_pred_loss: 0.3078 - z_mean_log_var_loss: 0.8785 - x_pred_categorical_accuracy: 0.8904 - x_pred_vae_anneal_metric: 7.9265e-06 - val_loss: 2.9201 - val_x_pred_loss: 2.9201 - val_z_mean_log_var_loss: 0.7939 - val_x_pred_categorical_accuracy: 0.8188 - val_x_pred_vae_anneal_metric: 7.9264e-06 - 153s/epoch - 1ms/sample
-Current vae annealer weight is 1.3208464534236994e-05
-Epoch 8/85
-110754/110754 - 151s - loss: 0.2773 - x_pred_loss: 0.2773 - z_mean_log_var_loss: 0.8163 - x_pred_categorical_accuracy: 0.9002 - x_pred_vae_anneal_metric: 1.3208e-05 - val_loss: 2.6633 - val_x_pred_loss: 2.6633 - val_z_mean_log_var_loss: 0.7347 - val_x_pred_categorical_accuracy: 0.8348 - val_x_pred_vae_anneal_metric: 1.3208e-05 - 151s/epoch - 1ms/sample
-Current vae annealer weight is 2.201038759146048e-05
-Epoch 9/85
-110754/110754 - 152s - loss: 0.2545 - x_pred_loss: 0.2545 - z_mean_log_var_loss: 0.7594 - x_pred_categorical_accuracy: 0.9075 - x_pred_vae_anneal_metric: 2.2010e-05 - val_loss: 2.4623 - val_x_pred_loss: 2.4623 - val_z_mean_log_var_loss: 0.6880 - val_x_pred_categorical_accuracy: 0.8472 - val_x_pred_vae_anneal_metric: 2.2010e-05 - 152s/epoch - 1ms/sample
-Current vae annealer weight is 3.6677565290112376e-05
-Epoch 10/85
-110754/110754 - 153s - loss: 0.2330 - x_pred_loss: 0.2330 - z_mean_log_var_loss: 0.7102 - x_pred_categorical_accuracy: 0.9148 - x_pred_vae_anneal_metric: 3.6677e-05 - val_loss: 2.3235 - val_x_pred_loss: 2.3234 - val_z_mean_log_var_loss: 0.6401 - val_x_pred_categorical_accuracy: 0.8558 - val_x_pred_vae_anneal_metric: 3.6678e-05 - 153s/epoch - 1ms/sample
-Current vae annealer weight is 6.111798993344653e-05
-Epoch 11/85
-110754/110754 - 151s - loss: 0.2186 - x_pred_loss: 0.2185 - z_mean_log_var_loss: 0.6695 - x_pred_categorical_accuracy: 0.9195 - x_pred_vae_anneal_metric: 6.1117e-05 - val_loss: 2.2034 - val_x_pred_loss: 2.2034 - val_z_mean_log_var_loss: 0.5997 - val_x_pred_categorical_accuracy: 0.8633 - val_x_pred_vae_anneal_metric: 6.1118e-05 - 151s/epoch - 1ms/sample
-Current vae annealer weight is 0.0001018428520948195
-Epoch 12/85
-110754/110754 - 132s - loss: 0.2029 - x_pred_loss: 0.2029 - z_mean_log_var_loss: 0.6363 - x_pred_categorical_accuracy: 0.9251 - x_pred_vae_anneal_metric: 1.0184e-04 - val_loss: 2.0417 - val_x_pred_loss: 2.0416 - val_z_mean_log_var_loss: 0.5706 - val_x_pred_categorical_accuracy: 0.8733 - val_x_pred_vae_anneal_metric: 1.0184e-04 - 132s/epoch - 1ms/sample
-Current vae annealer weight is 0.00016969938095202496
-Epoch 13/85
-110754/110754 - 152s - loss: 0.1909 - x_pred_loss: 0.1908 - z_mean_log_var_loss: 0.5971 - x_pred_categorical_accuracy: 0.9292 - x_pred_vae_anneal_metric: 1.6970e-04 - val_loss: 1.9477 - val_x_pred_loss: 1.9477 - val_z_mean_log_var_loss: 0.5454 - val_x_pred_categorical_accuracy: 0.8792 - val_x_pred_vae_anneal_metric: 1.6970e-04 - 152s/epoch - 1ms/sample
-Current vae annealer weight is 0.00028275502131637844
-Epoch 14/85
-110754/110754 - 149s - loss: 0.1787 - x_pred_loss: 0.1785 - z_mean_log_var_loss: 0.5603 - x_pred_categorical_accuracy: 0.9336 - x_pred_vae_anneal_metric: 2.8275e-04 - val_loss: 1.8630 - val_x_pred_loss: 1.8629 - val_z_mean_log_var_loss: 0.5102 - val_x_pred_categorical_accuracy: 0.8844 - val_x_pred_vae_anneal_metric: 2.8276e-04 - 149s/epoch - 1ms/sample
-Current vae annealer weight is 0.0004710941152704827
-Epoch 15/85
-110754/110754 - 151s - loss: 0.1721 - x_pred_loss: 0.1719 - z_mean_log_var_loss: 0.5363 - x_pred_categorical_accuracy: 0.9362 - x_pred_vae_anneal_metric: 4.7109e-04 - val_loss: 1.7394 - val_x_pred_loss: 1.7392 - val_z_mean_log_var_loss: 0.4921 - val_x_pred_categorical_accuracy: 0.8921 - val_x_pred_vae_anneal_metric: 4.7109e-04 - 151s/epoch - 1ms/sample
-Current vae annealer weight is 0.0007847847191363334
-Epoch 16/85
-110754/110754 - 151s - loss: 0.1613 - x_pred_loss: 0.1609 - z_mean_log_var_loss: 0.5019 - x_pred_categorical_accuracy: 0.9403 - x_pred_vae_anneal_metric: 7.8479e-04 - val_loss: 1.6405 - val_x_pred_loss: 1.6402 - val_z_mean_log_var_loss: 0.4534 - val_x_pred_categorical_accuracy: 0.8982 - val_x_pred_vae_anneal_metric: 7.8478e-04 - 151s/epoch - 1ms/sample
-Current vae annealer weight is 0.0013070814422209435
-Epoch 17/85
-110754/110754 - 152s - loss: 0.1578 - x_pred_loss: 0.1572 - z_mean_log_var_loss: 0.4793 - x_pred_categorical_accuracy: 0.9417 - x_pred_vae_anneal_metric: 0.0013 - val_loss: 1.6257 - val_x_pred_loss: 1.6252 - val_z_mean_log_var_loss: 0.4394 - val_x_pred_categorical_accuracy: 0.8992 - val_x_pred_vae_anneal_metric: 0.0013 - 152s/epoch - 1ms/sample
-Current vae annealer weight is 0.0021762245466587582
-Epoch 18/85
-110754/110754 - 151s - loss: 0.1441 - x_pred_loss: 0.1432 - z_mean_log_var_loss: 0.4449 - x_pred_categorical_accuracy: 0.9469 - x_pred_vae_anneal_metric: 0.0022 - val_loss: 1.4687 - val_x_pred_loss: 1.4678 - val_z_mean_log_var_loss: 0.4004 - val_x_pred_categorical_accuracy: 0.9089 - val_x_pred_vae_anneal_metric: 0.0022 - 151s/epoch - 1ms/sample
-Current vae annealer weight is 0.0036212083259452047
-Epoch 19/85
-110754/110754 - 150s - loss: 0.1428 - x_pred_loss: 0.1413 - z_mean_log_var_loss: 0.4117 - x_pred_categorical_accuracy: 0.9477 - x_pred_vae_anneal_metric: 0.0036 - val_loss: 1.4490 - val_x_pred_loss: 1.4476 - val_z_mean_log_var_loss: 0.3758 - val_x_pred_categorical_accuracy: 0.9102 - val_x_pred_vae_anneal_metric: 0.0036 - 150s/epoch - 1ms/sample
-Current vae annealer weight is 0.0060198535230323105
-Epoch 20/85
-110754/110754 - 149s - loss: 0.1338 - x_pred_loss: 0.1316 - z_mean_log_var_loss: 0.3735 - x_pred_categorical_accuracy: 0.9512 - x_pred_vae_anneal_metric: 0.0060 - val_loss: 1.3903 - val_x_pred_loss: 1.3884 - val_z_mean_log_var_loss: 0.3274 - val_x_pred_categorical_accuracy: 0.9139 - val_x_pred_vae_anneal_metric: 0.0060 - 149s/epoch - 1ms/sample
-Current vae annealer weight is 0.009991400314210233
-Epoch 21/85
-110754/110754 - 151s - loss: 0.1288 - x_pred_loss: 0.1256 - z_mean_log_var_loss: 0.3229 - x_pred_categorical_accuracy: 0.9535 - x_pred_vae_anneal_metric: 0.0100 - val_loss: 1.2980 - val_x_pred_loss: 1.2952 - val_z_mean_log_var_loss: 0.2778 - val_x_pred_categorical_accuracy: 0.9196 - val_x_pred_vae_anneal_metric: 0.0100 - 151s/epoch - 1ms/sample
-Current vae annealer weight is 0.016539541808615513
-Epoch 22/85
-110754/110754 - 151s - loss: 0.1247 - x_pred_loss: 0.1203 - z_mean_log_var_loss: 0.2710 - x_pred_categorical_accuracy: 0.9555 - x_pred_vae_anneal_metric: 0.0165 - val_loss: 1.2563 - val_x_pred_loss: 1.2525 - val_z_mean_log_var_loss: 0.2295 - val_x_pred_categorical_accuracy: 0.9223 - val_x_pred_vae_anneal_metric: 0.0165 - 151s/epoch - 1ms/sample
-Current vae annealer weight is 0.02726101803792773
-Epoch 23/85
-110754/110754 - 147s - loss: 0.1239 - x_pred_loss: 0.1179 - z_mean_log_var_loss: 0.2216 - x_pred_categorical_accuracy: 0.9564 - x_pred_vae_anneal_metric: 0.0273 - val_loss: 1.2516 - val_x_pred_loss: 1.2465 - val_z_mean_log_var_loss: 0.1839 - val_x_pred_categorical_accuracy: 0.9227 - val_x_pred_vae_anneal_metric: 0.0273 - 147s/epoch - 1ms/sample
-Current vae annealer weight is 0.04461720338803846
-Epoch 24/85
-110754/110754 - 128s - loss: 0.1221 - x_pred_loss: 0.1142 - z_mean_log_var_loss: 0.1770 - x_pred_categorical_accuracy: 0.9581 - x_pred_vae_anneal_metric: 0.0446 - val_loss: 1.2057 - val_x_pred_loss: 1.1991 - val_z_mean_log_var_loss: 0.1465 - val_x_pred_categorical_accuracy: 0.9256 - val_x_pred_vae_anneal_metric: 0.0446 - 128s/epoch - 1ms/sample
-Current vae annealer weight is 0.07220328200576367
-Epoch 25/85
-110754/110754 - 150s - loss: 0.1194 - x_pred_loss: 0.1091 - z_mean_log_var_loss: 0.1427 - x_pred_categorical_accuracy: 0.9598 - x_pred_vae_anneal_metric: 0.0722 - val_loss: 1.1635 - val_x_pred_loss: 1.1552 - val_z_mean_log_var_loss: 0.1139 - val_x_pred_categorical_accuracy: 0.9283 - val_x_pred_vae_anneal_metric: 0.0722 - 150s/epoch - 1ms/sample
-Current vae annealer weight is 0.11479597607205051
-Epoch 26/85
-110754/110754 - 152s - loss: 0.1267 - x_pred_loss: 0.1122 - z_mean_log_var_loss: 0.1261 - x_pred_categorical_accuracy: 0.9590 - x_pred_vae_anneal_metric: 0.1148 - val_loss: 1.1999 - val_x_pred_loss: 1.1876 - val_z_mean_log_var_loss: 0.1071 - val_x_pred_categorical_accuracy: 0.9263 - val_x_pred_vae_anneal_metric: 0.1148 - 152s/epoch - 1ms/sample
-Current vae annealer weight is 0.17770179221364119
-Epoch 27/85
-110754/110754 - 140s - loss: 0.1349 - x_pred_loss: 0.1142 - z_mean_log_var_loss: 0.1166 - x_pred_categorical_accuracy: 0.9581 - x_pred_vae_anneal_metric: 0.1777 - val_loss: 1.1478 - val_x_pred_loss: 1.1306 - val_z_mean_log_var_loss: 0.0969 - val_x_pred_categorical_accuracy: 0.9299 - val_x_pred_vae_anneal_metric: 0.1777 - 140s/epoch - 1ms/sample
-Current vae annealer weight is 0.26476824599321086
-Epoch 28/85
-110754/110754 - 152s - loss: 0.1489 - x_pred_loss: 0.1208 - z_mean_log_var_loss: 0.1058 - x_pred_categorical_accuracy: 0.9560 - x_pred_vae_anneal_metric: 0.2648 - val_loss: 1.3380 - val_x_pred_loss: 1.3133 - val_z_mean_log_var_loss: 0.0935 - val_x_pred_categorical_accuracy: 0.9185 - val_x_pred_vae_anneal_metric: 0.2648 - 152s/epoch - 1ms/sample
-Current vae annealer weight is 0.3750375460299153
-Epoch 29/85
-110754/110754 - 151s - loss: 0.1539 - x_pred_loss: 0.1199 - z_mean_log_var_loss: 0.0906 - x_pred_categorical_accuracy: 0.9561 - x_pred_vae_anneal_metric: 0.3750 - val_loss: 1.1689 - val_x_pred_loss: 1.1427 - val_z_mean_log_var_loss: 0.0697 - val_x_pred_categorical_accuracy: 0.9291 - val_x_pred_vae_anneal_metric: 0.3750 - 151s/epoch - 1ms/sample
+110144/110144 - 351s - loss: 0.8399 - x_pred_loss: 0.8227 - z_mean_log_var_loss: 0.2591 - x_pred_categorical_accuracy: 0.7381 - x_pred_vae_anneal_metric: 0.0666 - val_loss: 4.4375 - val_x_pred_loss: 4.4296 - val_z_mean_log_var_loss: 0.1193 - val_x_pred_categorical_accuracy: 0.7252 - val_x_pred_vae_anneal_metric: 0.0666 - 351s/epoch - 3ms/sample
+Current vae annealer weight is 0.08166025546159467
+Epoch 2/30
+110144/110144 - 350s - loss: 0.4518 - x_pred_loss: 0.4399 - z_mean_log_var_loss: 0.1462 - x_pred_categorical_accuracy: 0.8487 - x_pred_vae_anneal_metric: 0.0817 - val_loss: 3.6268 - val_x_pred_loss: 3.6190 - val_z_mean_log_var_loss: 0.0957 - val_x_pred_categorical_accuracy: 0.7755 - val_x_pred_vae_anneal_metric: 0.0817 - 350s/epoch - 3ms/sample
+Current vae annealer weight is 0.09975048911968513
+Epoch 3/30
+110144/110144 - 349s - loss: 0.3664 - x_pred_loss: 0.3538 - z_mean_log_var_loss: 0.1262 - x_pred_categorical_accuracy: 0.8764 - x_pred_vae_anneal_metric: 0.0997 - val_loss: 3.4637 - val_x_pred_loss: 3.4504 - val_z_mean_log_var_loss: 0.1326 - val_x_pred_categorical_accuracy: 0.7859 - val_x_pred_vae_anneal_metric: 0.0998 - 349s/epoch - 3ms/sample
+Current vae annealer weight is 0.12131883789173686
+Epoch 4/30
+110144/110144 - 323s - loss: 0.3163 - x_pred_loss: 0.3017 - z_mean_log_var_loss: 0.1201 - x_pred_categorical_accuracy: 0.8935 - x_pred_vae_anneal_metric: 0.1213 - val_loss: 2.7437 - val_x_pred_loss: 2.7339 - val_z_mean_log_var_loss: 0.0808 - val_x_pred_categorical_accuracy: 0.8304 - val_x_pred_vae_anneal_metric: 0.1213 - 323s/epoch - 3ms/sample
+Current vae annealer weight is 0.14679033980138237
+Epoch 5/30
+110144/110144 - 349s - loss: 0.2708 - x_pred_loss: 0.2577 - z_mean_log_var_loss: 0.0895 - x_pred_categorical_accuracy: 0.9078 - x_pred_vae_anneal_metric: 0.1468 - val_loss: 2.3280 - val_x_pred_loss: 2.3191 - val_z_mean_log_var_loss: 0.0608 - val_x_pred_categorical_accuracy: 0.8561 - val_x_pred_vae_anneal_metric: 0.1468 - 349s/epoch - 3ms/sample
+Current vae annealer weight is 0.1765352747791167
+Epoch 6/30
+110144/110144 - 345s - loss: 0.2385 - x_pred_loss: 0.2251 - z_mean_log_var_loss: 0.0758 - x_pred_categorical_accuracy: 0.9183 - x_pred_vae_anneal_metric: 0.1765 - val_loss: 2.0837 - val_x_pred_loss: 2.0747 - val_z_mean_log_var_loss: 0.0509 - val_x_pred_categorical_accuracy: 0.8713 - val_x_pred_vae_anneal_metric: 0.1765 - 345s/epoch - 3ms/sample
+Current vae annealer weight is 0.21081829347774714
+Epoch 7/30
+110144/110144 - 349s - loss: 0.2135 - x_pred_loss: 0.2007 - z_mean_log_var_loss: 0.0607 - x_pred_categorical_accuracy: 0.9263 - x_pred_vae_anneal_metric: 0.2108 - val_loss: 1.8870 - val_x_pred_loss: 1.8775 - val_z_mean_log_var_loss: 0.0451 - val_x_pred_categorical_accuracy: 0.8835 - val_x_pred_vae_anneal_metric: 0.2108 - 349s/epoch - 3ms/sample
+Current vae annealer weight is 0.24973989440488234
+Epoch 8/30
+110144/110144 - 352s - loss: 0.1907 - x_pred_loss: 0.1786 - z_mean_log_var_loss: 0.0487 - x_pred_categorical_accuracy: 0.9336 - x_pred_vae_anneal_metric: 0.2497 - val_loss: 1.7640 - val_x_pred_loss: 1.7538 - val_z_mean_log_var_loss: 0.0409 - val_x_pred_categorical_accuracy: 0.8912 - val_x_pred_vae_anneal_metric: 0.2497 - 352s/epoch - 3ms/sample
+Current vae annealer weight is 0.29317777890643243
+Epoch 9/30
+110144/110144 - 325s - loss: 0.1745 - x_pred_loss: 0.1629 - z_mean_log_var_loss: 0.0396 - x_pred_categorical_accuracy: 0.9388 - x_pred_vae_anneal_metric: 0.2932 - val_loss: 1.5617 - val_x_pred_loss: 1.5538 - val_z_mean_log_var_loss: 0.0268 - val_x_pred_categorical_accuracy: 0.9036 - val_x_pred_vae_anneal_metric: 0.2932 - 325s/epoch - 3ms/sample
+Current vae annealer weight is 0.34073961154861454
+Epoch 10/30
+110144/110144 - 352s - loss: 0.1673 - x_pred_loss: 0.1551 - z_mean_log_var_loss: 0.0359 - x_pred_categorical_accuracy: 0.9416 - x_pred_vae_anneal_metric: 0.3407 - val_loss: 1.4910 - val_x_pred_loss: 1.4825 - val_z_mean_log_var_loss: 0.0251 - val_x_pred_categorical_accuracy: 0.9080 - val_x_pred_vae_anneal_metric: 0.3407 - 352s/epoch - 3ms/sample
+Current vae annealer weight is 0.3917409692534856
+Epoch 11/30
+110144/110144 - 349s - loss: 0.1519 - x_pred_loss: 0.1410 - z_mean_log_var_loss: 0.0278 - x_pred_categorical_accuracy: 0.9465 - x_pred_vae_anneal_metric: 0.3917 - val_loss: 1.3693 - val_x_pred_loss: 1.3606 - val_z_mean_log_var_loss: 0.0223 - val_x_pred_categorical_accuracy: 0.9156 - val_x_pred_vae_anneal_metric: 0.3917 - 349s/epoch - 3ms/sample
+Current vae annealer weight is 0.4452207648927852
+Epoch 12/30
+110144/110144 - 339s - loss: 0.1452 - x_pred_loss: 0.1343 - z_mean_log_var_loss: 0.0246 - x_pred_categorical_accuracy: 0.9491 - x_pred_vae_anneal_metric: 0.4452 - val_loss: 1.4401 - val_x_pred_loss: 1.4301 - val_z_mean_log_var_loss: 0.0223 - val_x_pred_categorical_accuracy: 0.9113 - val_x_pred_vae_anneal_metric: 0.4452 - 339s/epoch - 3ms/sample
 Current vae annealer weight is 0.5
-Epoch 30/85
-110754/110754 - 151s - loss: 0.1638 - x_pred_loss: 0.1268 - z_mean_log_var_loss: 0.0740 - x_pred_categorical_accuracy: 0.9540 - x_pred_vae_anneal_metric: 0.5000 - val_loss: 1.2904 - val_x_pred_loss: 1.2580 - val_z_mean_log_var_loss: 0.0647 - val_x_pred_categorical_accuracy: 0.9219 - val_x_pred_vae_anneal_metric: 0.5000 - 151s/epoch - 1ms/sample
-Current vae annealer weight is 0.6249624539700847
-Epoch 31/85
-110754/110754 - 150s - loss: 0.1611 - x_pred_loss: 0.1225 - z_mean_log_var_loss: 0.0617 - x_pred_categorical_accuracy: 0.9553 - x_pred_vae_anneal_metric: 0.6250 - val_loss: 1.1879 - val_x_pred_loss: 1.1590 - val_z_mean_log_var_loss: 0.0462 - val_x_pred_categorical_accuracy: 0.9281 - val_x_pred_vae_anneal_metric: 0.6250 - 150s/epoch - 1ms/sample
-Current vae annealer weight is 0.7352317540067891
-Epoch 32/85
-110754/110754 - 151s - loss: 0.1597 - x_pred_loss: 0.1219 - z_mean_log_var_loss: 0.0515 - x_pred_categorical_accuracy: 0.9559 - x_pred_vae_anneal_metric: 0.7352 - val_loss: 1.1283 - val_x_pred_loss: 1.0993 - val_z_mean_log_var_loss: 0.0395 - val_x_pred_categorical_accuracy: 0.9318 - val_x_pred_vae_anneal_metric: 0.7352 - 151s/epoch - 1ms/sample
-Current vae annealer weight is 0.8222982077863588
-Epoch 33/85
-110754/110754 - 151s - loss: 0.1504 - x_pred_loss: 0.1165 - z_mean_log_var_loss: 0.0413 - x_pred_categorical_accuracy: 0.9577 - x_pred_vae_anneal_metric: 0.8223 - val_loss: 1.1789 - val_x_pred_loss: 1.1519 - val_z_mean_log_var_loss: 0.0329 - val_x_pred_categorical_accuracy: 0.9285 - val_x_pred_vae_anneal_metric: 0.8223 - 151s/epoch - 1ms/sample
-Current vae annealer weight is 0.8852040239279495
-Epoch 34/85
-110754/110754 - 150s - loss: 0.1391 - x_pred_loss: 0.1096 - z_mean_log_var_loss: 0.0333 - x_pred_categorical_accuracy: 0.9601 - x_pred_vae_anneal_metric: 0.8852 - val_loss: 1.1668 - val_x_pred_loss: 1.1430 - val_z_mean_log_var_loss: 0.0268 - val_x_pred_categorical_accuracy: 0.9291 - val_x_pred_vae_anneal_metric: 0.8852 - 150s/epoch - 1ms/sample
-Current vae annealer weight is 0.9277967179942364
-Epoch 35/85
-110754/110754 - 151s - loss: 0.1390 - x_pred_loss: 0.1106 - z_mean_log_var_loss: 0.0306 - x_pred_categorical_accuracy: 0.9600 - x_pred_vae_anneal_metric: 0.9278 - val_loss: 1.1573 - val_x_pred_loss: 1.1352 - val_z_mean_log_var_loss: 0.0238 - val_x_pred_categorical_accuracy: 0.9296 - val_x_pred_vae_anneal_metric: 0.9278 - 151s/epoch - 1ms/sample
-Current vae annealer weight is 0.9553827966119615
-Epoch 36/85
-110754/110754 - 134s - loss: 0.1245 - x_pred_loss: 0.1011 - z_mean_log_var_loss: 0.0245 - x_pred_categorical_accuracy: 0.9634 - x_pred_vae_anneal_metric: 0.9554 - val_loss: 1.1428 - val_x_pred_loss: 1.1235 - val_z_mean_log_var_loss: 0.0202 - val_x_pred_categorical_accuracy: 0.9303 - val_x_pred_vae_anneal_metric: 0.9554 - 134s/epoch - 1ms/sample
-Current vae annealer weight is 0.9727389819620722
-Epoch 37/85
-110754/110754 - 146s - loss: 0.1198 - x_pred_loss: 0.0987 - z_mean_log_var_loss: 0.0217 - x_pred_categorical_accuracy: 0.9643 - x_pred_vae_anneal_metric: 0.9727 - val_loss: 1.1753 - val_x_pred_loss: 1.1566 - val_z_mean_log_var_loss: 0.0192 - val_x_pred_categorical_accuracy: 0.9282 - val_x_pred_vae_anneal_metric: 0.9727 - 146s/epoch - 1ms/sample
-Current vae annealer weight is 0.9834604581913845
-Epoch 38/85
-110754/110754 - 150s - loss: 0.1397 - x_pred_loss: 0.1170 - z_mean_log_var_loss: 0.0231 - x_pred_categorical_accuracy: 0.9587 - x_pred_vae_anneal_metric: 0.9835 - val_loss: 1.1917 - val_x_pred_loss: 1.1667 - val_z_mean_log_var_loss: 0.0254 - val_x_pred_categorical_accuracy: 0.9276 - val_x_pred_vae_anneal_metric: 0.9835 - 150s/epoch - 1ms/sample
-Current vae annealer weight is 0.9900085996857898
-Epoch 39/85
-110754/110754 - 150s - loss: 0.1216 - x_pred_loss: 0.0987 - z_mean_log_var_loss: 0.0231 - x_pred_categorical_accuracy: 0.9647 - x_pred_vae_anneal_metric: 0.9900 - val_loss: 1.1615 - val_x_pred_loss: 1.1428 - val_z_mean_log_var_loss: 0.0189 - val_x_pred_categorical_accuracy: 0.9291 - val_x_pred_vae_anneal_metric: 0.9900 - 150s/epoch - 1ms/sample
-Current vae annealer weight is 0.9939801464769676
-Epoch 40/85
-110754/110754 - 150s - loss: 0.1134 - x_pred_loss: 0.0938 - z_mean_log_var_loss: 0.0198 - x_pred_categorical_accuracy: 0.9665 - x_pred_vae_anneal_metric: 0.9940 - val_loss: 1.0072 - val_x_pred_loss: 0.9904 - val_z_mean_log_var_loss: 0.0169 - val_x_pred_categorical_accuracy: 0.9386 - val_x_pred_vae_anneal_metric: 0.9940 - 150s/epoch - 1ms/sample
-Current vae annealer weight is 0.9963787916740549
-Epoch 41/85
-110754/110754 - 153s - loss: 0.1047 - x_pred_loss: 0.0876 - z_mean_log_var_loss: 0.0172 - x_pred_categorical_accuracy: 0.9683 - x_pred_vae_anneal_metric: 0.9964 - val_loss: 1.0442 - val_x_pred_loss: 1.0292 - val_z_mean_log_var_loss: 0.0151 - val_x_pred_categorical_accuracy: 0.9361 - val_x_pred_vae_anneal_metric: 0.9964 - 153s/epoch - 1ms/sample
-Current vae annealer weight is 0.9978237754533412
-Epoch 42/85
-110754/110754 - 150s - loss: 0.1001 - x_pred_loss: 0.0844 - z_mean_log_var_loss: 0.0157 - x_pred_categorical_accuracy: 0.9695 - x_pred_vae_anneal_metric: 0.9978 - val_loss: 1.0292 - val_x_pred_loss: 1.0154 - val_z_mean_log_var_loss: 0.0138 - val_x_pred_categorical_accuracy: 0.9370 - val_x_pred_vae_anneal_metric: 0.9978 - 150s/epoch - 1ms/sample
-Current vae annealer weight is 0.998692918557779
-Epoch 43/85
-110754/110754 - 150s - loss: 0.1064 - x_pred_loss: 0.0908 - z_mean_log_var_loss: 0.0156 - x_pred_categorical_accuracy: 0.9675 - x_pred_vae_anneal_metric: 0.9987 - val_loss: 1.0650 - val_x_pred_loss: 1.0479 - val_z_mean_log_var_loss: 0.0171 - val_x_pred_categorical_accuracy: 0.9350 - val_x_pred_vae_anneal_metric: 0.9987 - 150s/epoch - 1ms/sample
-Current vae annealer weight is 0.9992152152808638
-Epoch 44/85
-110754/110754 - 152s - loss: 0.1127 - x_pred_loss: 0.0941 - z_mean_log_var_loss: 0.0186 - x_pred_categorical_accuracy: 0.9666 - x_pred_vae_anneal_metric: 0.9992 - val_loss: 1.0028 - val_x_pred_loss: 0.9864 - val_z_mean_log_var_loss: 0.0164 - val_x_pred_categorical_accuracy: 0.9388 - val_x_pred_vae_anneal_metric: 0.9992 - 152s/epoch - 1ms/sample
-Current vae annealer weight is 0.9995289058847296
-Epoch 45/85
-110754/110754 - 149s - loss: 0.0950 - x_pred_loss: 0.0795 - z_mean_log_var_loss: 0.0155 - x_pred_categorical_accuracy: 0.9713 - x_pred_vae_anneal_metric: 0.9995 - val_loss: 0.9771 - val_x_pred_loss: 0.9640 - val_z_mean_log_var_loss: 0.0131 - val_x_pred_categorical_accuracy: 0.9402 - val_x_pred_vae_anneal_metric: 0.9995 - 149s/epoch - 1ms/sample
-Current vae annealer weight is 0.9997172449786838
-Epoch 46/85
-110754/110754 - 153s - loss: 0.0915 - x_pred_loss: 0.0783 - z_mean_log_var_loss: 0.0133 - x_pred_categorical_accuracy: 0.9718 - x_pred_vae_anneal_metric: 0.9997 - val_loss: 1.2557 - val_x_pred_loss: 1.2428 - val_z_mean_log_var_loss: 0.0129 - val_x_pred_categorical_accuracy: 0.9229 - val_x_pred_vae_anneal_metric: 0.9997 - 153s/epoch - 1ms/sample
-Current vae annealer weight is 0.9998303006190481
-Epoch 47/85
-110754/110754 - 149s - loss: 0.0927 - x_pred_loss: 0.0787 - z_mean_log_var_loss: 0.0140 - x_pred_categorical_accuracy: 0.9718 - x_pred_vae_anneal_metric: 0.9998 - val_loss: 1.0550 - val_x_pred_loss: 1.0430 - val_z_mean_log_var_loss: 0.0120 - val_x_pred_categorical_accuracy: 0.9353 - val_x_pred_vae_anneal_metric: 0.9998 - 149s/epoch - 1ms/sample
-Current vae annealer weight is 0.9998981571479052
-Epoch 48/85
-110754/110754 - 140s - loss: 0.0892 - x_pred_loss: 0.0772 - z_mean_log_var_loss: 0.0120 - x_pred_categorical_accuracy: 0.9724 - x_pred_vae_anneal_metric: 0.9999 - val_loss: 1.3716 - val_x_pred_loss: 1.3587 - val_z_mean_log_var_loss: 0.0129 - val_x_pred_categorical_accuracy: 0.9157 - val_x_pred_vae_anneal_metric: 0.9999 - 140s/epoch - 1ms/sample
-Current vae annealer weight is 0.9999388820100666
-Epoch 49/85
-110754/110754 - 144s - loss: 0.0883 - x_pred_loss: 0.0753 - z_mean_log_var_loss: 0.0131 - x_pred_categorical_accuracy: 0.9731 - x_pred_vae_anneal_metric: 0.9999 - val_loss: 1.0864 - val_x_pred_loss: 1.0747 - val_z_mean_log_var_loss: 0.0118 - val_x_pred_categorical_accuracy: 0.9333 - val_x_pred_vae_anneal_metric: 0.9999 - 144s/epoch - 1ms/sample
-Current vae annealer weight is 0.9999633224347099
-Epoch 50/85
-110754/110754 - 150s - loss: 0.0865 - x_pred_loss: 0.0743 - z_mean_log_var_loss: 0.0122 - x_pred_categorical_accuracy: 0.9735 - x_pred_vae_anneal_metric: 1.0000 - val_loss: 1.0239 - val_x_pred_loss: 1.0118 - val_z_mean_log_var_loss: 0.0121 - val_x_pred_categorical_accuracy: 0.9372 - val_x_pred_vae_anneal_metric: 1.0000 - 150s/epoch - 1ms/sample
-Current vae annealer weight is 0.9999779896124086
-Epoch 51/85
-110754/110754 - 151s - loss: 0.0908 - x_pred_loss: 0.0781 - z_mean_log_var_loss: 0.0126 - x_pred_categorical_accuracy: 0.9724 - x_pred_vae_anneal_metric: 1.0000 - val_loss: 1.0145 - val_x_pred_loss: 1.0017 - val_z_mean_log_var_loss: 0.0129 - val_x_pred_categorical_accuracy: 0.9379 - val_x_pred_vae_anneal_metric: 1.0000 - 151s/epoch - 1ms/sample
-Current vae annealer weight is 0.9999867915354658
-Epoch 52/85
-110754/110754 - 152s - loss: 0.0855 - x_pred_loss: 0.0734 - z_mean_log_var_loss: 0.0121 - x_pred_categorical_accuracy: 0.9741 - x_pred_vae_anneal_metric: 1.0000 - val_loss: 0.9510 - val_x_pred_loss: 0.9391 - val_z_mean_log_var_loss: 0.0119 - val_x_pred_categorical_accuracy: 0.9417 - val_x_pred_vae_anneal_metric: 1.0000 - 152s/epoch - 1ms/sample
-Current vae annealer weight is 0.999992073609766
-Epoch 53/85
-110754/110754 - 151s - loss: 0.0798 - x_pred_loss: 0.0681 - z_mean_log_var_loss: 0.0117 - x_pred_categorical_accuracy: 0.9757 - x_pred_vae_anneal_metric: 1.0000 - val_loss: 0.8659 - val_x_pred_loss: 0.8557 - val_z_mean_log_var_loss: 0.0102 - val_x_pred_categorical_accuracy: 0.9469 - val_x_pred_vae_anneal_metric: 1.0000 - 151s/epoch - 1ms/sample
-Current vae annealer weight is 0.9999952433888688
-Epoch 54/85
-110754/110754 - 149s - loss: 0.0769 - x_pred_loss: 0.0664 - z_mean_log_var_loss: 0.0105 - x_pred_categorical_accuracy: 0.9762 - x_pred_vae_anneal_metric: 1.0000 - val_loss: 0.9273 - val_x_pred_loss: 0.9176 - val_z_mean_log_var_loss: 0.0097 - val_x_pred_categorical_accuracy: 0.9431 - val_x_pred_vae_anneal_metric: 1.0000 - 149s/epoch - 1ms/sample
-Current vae annealer weight is 0.999997145570669
-Epoch 55/85
-110754/110754 - 150s - loss: 0.0788 - x_pred_loss: 0.0685 - z_mean_log_var_loss: 0.0103 - x_pred_categorical_accuracy: 0.9757 - x_pred_vae_anneal_metric: 1.0000 - val_loss: 0.9245 - val_x_pred_loss: 0.9141 - val_z_mean_log_var_loss: 0.0104 - val_x_pred_categorical_accuracy: 0.9433 - val_x_pred_vae_anneal_metric: 1.0000 - 150s/epoch - 1ms/sample
-Current vae annealer weight is 0.999998287066068
-Epoch 56/85
-110754/110754 - 149s - loss: 0.0749 - x_pred_loss: 0.0647 - z_mean_log_var_loss: 0.0102 - x_pred_categorical_accuracy: 0.9769 - x_pred_vae_anneal_metric: 1.0000 - val_loss: 0.9746 - val_x_pred_loss: 0.9647 - val_z_mean_log_var_loss: 0.0099 - val_x_pred_categorical_accuracy: 0.9401 - val_x_pred_vae_anneal_metric: 1.0000 - 149s/epoch - 1ms/sample
-Current vae annealer weight is 0.9999989720742833
-Epoch 57/85
-110754/110754 - 152s - loss: 0.0812 - x_pred_loss: 0.0704 - z_mean_log_var_loss: 0.0107 - x_pred_categorical_accuracy: 0.9752 - x_pred_vae_anneal_metric: 1.0000 - val_loss: 0.8588 - val_x_pred_loss: 0.8471 - val_z_mean_log_var_loss: 0.0117 - val_x_pred_categorical_accuracy: 0.9474 - val_x_pred_vae_anneal_metric: 1.0000 - 152s/epoch - 1ms/sample
-Current vae annealer weight is 0.9999993831455084
-Epoch 58/85
-110754/110754 - 151s - loss: 0.0723 - x_pred_loss: 0.0615 - z_mean_log_var_loss: 0.0108 - x_pred_categorical_accuracy: 0.9781 - x_pred_vae_anneal_metric: 1.0000 - val_loss: 0.8495 - val_x_pred_loss: 0.8401 - val_z_mean_log_var_loss: 0.0094 - val_x_pred_categorical_accuracy: 0.9479 - val_x_pred_vae_anneal_metric: 1.0000 - 151s/epoch - 1ms/sample
-Current vae annealer weight is 0.9999996298279195
-Epoch 59/85
-110754/110754 - 151s - loss: 0.0743 - x_pred_loss: 0.0645 - z_mean_log_var_loss: 0.0098 - x_pred_categorical_accuracy: 0.9772 - x_pred_vae_anneal_metric: 1.0000 - val_loss: 0.9119 - val_x_pred_loss: 0.9018 - val_z_mean_log_var_loss: 0.0101 - val_x_pred_categorical_accuracy: 0.9441 - val_x_pred_vae_anneal_metric: 1.0000 - 151s/epoch - 1ms/sample
-Current vae annealer weight is 0.9999997778611365
-Epoch 60/85
-110754/110754 - 143s - loss: 0.0701 - x_pred_loss: 0.0604 - z_mean_log_var_loss: 0.0097 - x_pred_categorical_accuracy: 0.9785 - x_pred_vae_anneal_metric: 1.0000 - val_loss: 1.1372 - val_x_pred_loss: 1.1285 - val_z_mean_log_var_loss: 0.0087 - val_x_pred_categorical_accuracy: 0.9300 - val_x_pred_vae_anneal_metric: 1.0000 - 143s/epoch - 1ms/sample
-Current vae annealer weight is 0.9999998666953174
-Epoch 61/85
-110754/110754 - 139s - loss: 0.0940 - x_pred_loss: 0.0818 - z_mean_log_var_loss: 0.0122 - x_pred_categorical_accuracy: 0.9718 - x_pred_vae_anneal_metric: 1.0000 - val_loss: 0.8618 - val_x_pred_loss: 0.8496 - val_z_mean_log_var_loss: 0.0122 - val_x_pred_categorical_accuracy: 0.9473 - val_x_pred_vae_anneal_metric: 1.0000 - 139s/epoch - 1ms/sample
-Current vae annealer weight is 0.9999999200043723
-Epoch 62/85
-110754/110754 - 150s - loss: 0.0930 - x_pred_loss: 0.0795 - z_mean_log_var_loss: 0.0135 - x_pred_categorical_accuracy: 0.9728 - x_pred_vae_anneal_metric: 1.0000 - val_loss: 0.9495 - val_x_pred_loss: 0.9357 - val_z_mean_log_var_loss: 0.0137 - val_x_pred_categorical_accuracy: 0.9419 - val_x_pred_vae_anneal_metric: 1.0000 - 150s/epoch - 1ms/sample
-Current vae annealer weight is 0.9999999519949324
-Epoch 63/85
-110754/110754 - 151s - loss: 0.0870 - x_pred_loss: 0.0743 - z_mean_log_var_loss: 0.0127 - x_pred_categorical_accuracy: 0.9744 - x_pred_vae_anneal_metric: 1.0000 - val_loss: 1.8557 - val_x_pred_loss: 1.8419 - val_z_mean_log_var_loss: 0.0138 - val_x_pred_categorical_accuracy: 0.8857 - val_x_pred_vae_anneal_metric: 1.0000 - 151s/epoch - 1ms/sample
-Current vae annealer weight is 0.9999999711923445
-Epoch 64/85
-110754/110754 - 151s - loss: 0.0915 - x_pred_loss: 0.0769 - z_mean_log_var_loss: 0.0145 - x_pred_categorical_accuracy: 0.9733 - x_pred_vae_anneal_metric: 1.0000 - val_loss: 0.8488 - val_x_pred_loss: 0.8353 - val_z_mean_log_var_loss: 0.0135 - val_x_pred_categorical_accuracy: 0.9482 - val_x_pred_vae_anneal_metric: 1.0000 - 151s/epoch - 1ms/sample
-Current vae annealer weight is 0.9999999827126375
-Epoch 65/85
-110754/110754 - 151s - loss: 0.0687 - x_pred_loss: 0.0568 - z_mean_log_var_loss: 0.0119 - x_pred_categorical_accuracy: 0.9799 - x_pred_vae_anneal_metric: 1.0000 - val_loss: 0.9378 - val_x_pred_loss: 0.9275 - val_z_mean_log_var_loss: 0.0103 - val_x_pred_categorical_accuracy: 0.9425 - val_x_pred_vae_anneal_metric: 1.0000 - 151s/epoch - 1ms/sample
-Current vae annealer weight is 0.9999999896259207
-Epoch 66/85
-110754/110754 - 149s - loss: 0.0691 - x_pred_loss: 0.0588 - z_mean_log_var_loss: 0.0102 - x_pred_categorical_accuracy: 0.9792 - x_pred_vae_anneal_metric: 1.0000 - val_loss: 0.8084 - val_x_pred_loss: 0.7994 - val_z_mean_log_var_loss: 0.0090 - val_x_pred_categorical_accuracy: 0.9504 - val_x_pred_vae_anneal_metric: 1.0000 - 149s/epoch - 1ms/sample
-Current vae annealer weight is 0.9999999937745552
-Epoch 67/85
-110754/110754 - 152s - loss: 0.0643 - x_pred_loss: 0.0553 - z_mean_log_var_loss: 0.0090 - x_pred_categorical_accuracy: 0.9804 - x_pred_vae_anneal_metric: 1.0000 - val_loss: 0.8431 - val_x_pred_loss: 0.8350 - val_z_mean_log_var_loss: 0.0081 - val_x_pred_categorical_accuracy: 0.9482 - val_x_pred_vae_anneal_metric: 1.0000 - 152s/epoch - 1ms/sample
-Current vae annealer weight is 0.9999999962641346
-Epoch 68/85
-110754/110754 - 150s - loss: 0.0673 - x_pred_loss: 0.0587 - z_mean_log_var_loss: 0.0086 - x_pred_categorical_accuracy: 0.9794 - x_pred_vae_anneal_metric: 1.0000 - val_loss: 1.0915 - val_x_pred_loss: 1.0821 - val_z_mean_log_var_loss: 0.0094 - val_x_pred_categorical_accuracy: 0.9329 - val_x_pred_vae_anneal_metric: 1.0000 - 150s/epoch - 1ms/sample
-Current vae annealer weight is 0.9999999977581218
-Epoch 69/85
-110754/110754 - 152s - loss: 0.1008 - x_pred_loss: 0.0874 - z_mean_log_var_loss: 0.0135 - x_pred_categorical_accuracy: 0.9702 - x_pred_vae_anneal_metric: 1.0000 - val_loss: 0.8390 - val_x_pred_loss: 0.8238 - val_z_mean_log_var_loss: 0.0152 - val_x_pred_categorical_accuracy: 0.9489 - val_x_pred_vae_anneal_metric: 1.0000 - 152s/epoch - 1ms/sample
-Current vae annealer weight is 0.9999999986546575
-Epoch 70/85
-110754/110754 - 153s - loss: 0.1013 - x_pred_loss: 0.0851 - z_mean_log_var_loss: 0.0162 - x_pred_categorical_accuracy: 0.9708 - x_pred_vae_anneal_metric: 1.0000 - val_loss: 0.8307 - val_x_pred_loss: 0.8149 - val_z_mean_log_var_loss: 0.0157 - val_x_pred_categorical_accuracy: 0.9494 - val_x_pred_vae_anneal_metric: 1.0000 - 153s/epoch - 1ms/sample
-Current vae annealer weight is 0.9999999991926651
-Epoch 71/85
-110754/110754 - 152s - loss: 0.0914 - x_pred_loss: 0.0752 - z_mean_log_var_loss: 0.0162 - x_pred_categorical_accuracy: 0.9741 - x_pred_vae_anneal_metric: 1.0000 - val_loss: 0.8950 - val_x_pred_loss: 0.8793 - val_z_mean_log_var_loss: 0.0158 - val_x_pred_categorical_accuracy: 0.9454 - val_x_pred_vae_anneal_metric: 1.0000 - 152s/epoch - 1ms/sample
-Current vae annealer weight is 0.9999999995155215
-Epoch 72/85
-110754/110754 - 147s - loss: 0.0748 - x_pred_loss: 0.0605 - z_mean_log_var_loss: 0.0143 - x_pred_categorical_accuracy: 0.9786 - x_pred_vae_anneal_metric: 1.0000 - val_loss: 0.8942 - val_x_pred_loss: 0.8807 - val_z_mean_log_var_loss: 0.0135 - val_x_pred_categorical_accuracy: 0.9454 - val_x_pred_vae_anneal_metric: 1.0000 - 147s/epoch - 1ms/sample
-Current vae annealer weight is 0.9999999997092663
-Epoch 73/85
-110754/110754 - 135s - loss: 0.0667 - x_pred_loss: 0.0547 - z_mean_log_var_loss: 0.0120 - x_pred_categorical_accuracy: 0.9807 - x_pred_vae_anneal_metric: 1.0000 - val_loss: 0.7774 - val_x_pred_loss: 0.7672 - val_z_mean_log_var_loss: 0.0102 - val_x_pred_categorical_accuracy: 0.9524 - val_x_pred_vae_anneal_metric: 1.0000 - 135s/epoch - 1ms/sample
-Current vae annealer weight is 0.9999999998255318
-Epoch 74/85
-110754/110754 - 148s - loss: 0.0682 - x_pred_loss: 0.0580 - z_mean_log_var_loss: 0.0103 - x_pred_categorical_accuracy: 0.9796 - x_pred_vae_anneal_metric: 1.0000 - val_loss: 0.7626 - val_x_pred_loss: 0.7526 - val_z_mean_log_var_loss: 0.0100 - val_x_pred_categorical_accuracy: 0.9533 - val_x_pred_vae_anneal_metric: 1.0000 - 148s/epoch - 1ms/sample
-Current vae annealer weight is 0.9999999998953024
-Epoch 75/85
-110754/110754 - 150s - loss: 0.0671 - x_pred_loss: 0.0574 - z_mean_log_var_loss: 0.0097 - x_pred_categorical_accuracy: 0.9799 - x_pred_vae_anneal_metric: 1.0000 - val_loss: 0.8087 - val_x_pred_loss: 0.7984 - val_z_mean_log_var_loss: 0.0103 - val_x_pred_categorical_accuracy: 0.9505 - val_x_pred_vae_anneal_metric: 1.0000 - 150s/epoch - 1ms/sample
-Current vae annealer weight is 0.9999999999371714
-Epoch 76/85
-110754/110754 - 152s - loss: 0.0618 - x_pred_loss: 0.0525 - z_mean_log_var_loss: 0.0093 - x_pred_categorical_accuracy: 0.9814 - x_pred_vae_anneal_metric: 1.0000 - val_loss: 0.9683 - val_x_pred_loss: 0.9598 - val_z_mean_log_var_loss: 0.0085 - val_x_pred_categorical_accuracy: 0.9405 - val_x_pred_vae_anneal_metric: 1.0000 - 152s/epoch - 1ms/sample
-Current vae annealer weight is 0.9999999999622968
-Epoch 77/85
-110754/110754 - 151s - loss: 0.0703 - x_pred_loss: 0.0611 - z_mean_log_var_loss: 0.0092 - x_pred_categorical_accuracy: 0.9789 - x_pred_vae_anneal_metric: 1.0000 - val_loss: 0.9322 - val_x_pred_loss: 0.9208 - val_z_mean_log_var_loss: 0.0114 - val_x_pred_categorical_accuracy: 0.9429 - val_x_pred_vae_anneal_metric: 1.0000 - 151s/epoch - 1ms/sample
-Current vae annealer weight is 0.9999999999773745
-Epoch 78/85
-110754/110754 - 151s - loss: 0.0736 - x_pred_loss: 0.0626 - z_mean_log_var_loss: 0.0111 - x_pred_categorical_accuracy: 0.9784 - x_pred_vae_anneal_metric: 1.0000 - val_loss: 0.8958 - val_x_pred_loss: 0.8844 - val_z_mean_log_var_loss: 0.0114 - val_x_pred_categorical_accuracy: 0.9451 - val_x_pred_vae_anneal_metric: 1.0000 - 151s/epoch - 1ms/sample
-Current vae annealer weight is 0.9999999999864224
-Epoch 79/85
-110754/110754 - 152s - loss: 0.0664 - x_pred_loss: 0.0554 - z_mean_log_var_loss: 0.0110 - x_pred_categorical_accuracy: 0.9807 - x_pred_vae_anneal_metric: 1.0000 - val_loss: 0.8644 - val_x_pred_loss: 0.8545 - val_z_mean_log_var_loss: 0.0099 - val_x_pred_categorical_accuracy: 0.9470 - val_x_pred_vae_anneal_metric: 1.0000 - 152s/epoch - 1ms/sample
-Current vae annealer weight is 0.9999999999918523
-Epoch 80/85
-110754/110754 - 150s - loss: 0.0687 - x_pred_loss: 0.0587 - z_mean_log_var_loss: 0.0100 - x_pred_categorical_accuracy: 0.9798 - x_pred_vae_anneal_metric: 1.0000 - val_loss: 0.8872 - val_x_pred_loss: 0.8769 - val_z_mean_log_var_loss: 0.0103 - val_x_pred_categorical_accuracy: 0.9456 - val_x_pred_vae_anneal_metric: 1.0000 - 150s/epoch - 1ms/sample
-Current vae annealer weight is 0.9999999999951106
-Epoch 81/85
-110754/110754 - 147s - loss: 0.0705 - x_pred_loss: 0.0594 - z_mean_log_var_loss: 0.0111 - x_pred_categorical_accuracy: 0.9793 - x_pred_vae_anneal_metric: 1.0000 - val_loss: 0.9809 - val_x_pred_loss: 0.9705 - val_z_mean_log_var_loss: 0.0103 - val_x_pred_categorical_accuracy: 0.9398 - val_x_pred_vae_anneal_metric: 1.0000 - 147s/epoch - 1ms/sample
-Current vae annealer weight is 0.9999999999970659
-Epoch 82/85
-110754/110754 - 151s - loss: 0.0753 - x_pred_loss: 0.0650 - z_mean_log_var_loss: 0.0103 - x_pred_categorical_accuracy: 0.9777 - x_pred_vae_anneal_metric: 1.0000 - val_loss: 0.8324 - val_x_pred_loss: 0.8218 - val_z_mean_log_var_loss: 0.0107 - val_x_pred_categorical_accuracy: 0.9490 - val_x_pred_vae_anneal_metric: 1.0000 - 151s/epoch - 1ms/sample
-Current vae annealer weight is 0.9999999999982392
-Epoch 83/85
-110754/110754 - 153s - loss: 0.0675 - x_pred_loss: 0.0571 - z_mean_log_var_loss: 0.0104 - x_pred_categorical_accuracy: 0.9803 - x_pred_vae_anneal_metric: 1.0000 - val_loss: 0.7641 - val_x_pred_loss: 0.7540 - val_z_mean_log_var_loss: 0.0101 - val_x_pred_categorical_accuracy: 0.9532 - val_x_pred_vae_anneal_metric: 1.0000 - 153s/epoch - 1ms/sample
-Current vae annealer weight is 0.9999999999989433
-Epoch 84/85
-110754/110754 - 152s - loss: 0.0590 - x_pred_loss: 0.0496 - z_mean_log_var_loss: 0.0094 - x_pred_categorical_accuracy: 0.9825 - x_pred_vae_anneal_metric: 1.0000 - val_loss: 0.9014 - val_x_pred_loss: 0.8930 - val_z_mean_log_var_loss: 0.0084 - val_x_pred_categorical_accuracy: 0.9446 - val_x_pred_vae_anneal_metric: 1.0000 - 152s/epoch - 1ms/sample
-Current vae annealer weight is 0.9999999999993658
-Epoch 85/85
-110754/110754 - 132s - loss: 0.0583 - x_pred_loss: 0.0499 - z_mean_log_var_loss: 0.0084 - x_pred_categorical_accuracy: 0.9827 - x_pred_vae_anneal_metric: 1.0000 - val_loss: 0.9604 - val_x_pred_loss: 0.9521 - val_z_mean_log_var_loss: 0.0082 - val_x_pred_categorical_accuracy: 0.9409 - val_x_pred_vae_anneal_metric: 1.0000 - 132s/epoch - 1ms/sample
-/home/jw4059/.conda/envs/chemvae_tf2/lib/python3.10/site-packages/keras/src/engine/training.py:3103: UserWarning: You are saving your model as an HDF5 file via `model.save()`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')`.
-  saving_api.save_model(
-time of run :  12669.7962641716
-**FINISHED**
+Epoch 13/30
+110144/110144 - 348s - loss: 0.1451 - x_pred_loss: 0.1323 - z_mean_log_var_loss: 0.0256 - x_pred_categorical_accuracy: 0.9499 - x_pred_vae_anneal_metric: 0.5000 - val_loss: 1.3325 - val_x_pred_loss: 1.3228 - val_z_mean_log_var_loss: 0.0193 - val_x_pred_categorical_accuracy: 0.9179 - val_x_pred_vae_anneal_metric: 0.5000 - 348s/epoch - 3ms/sample
+Current vae annealer weight is 0.5547792351072148
+Epoch 14/30
+110144/110144 - 327s - loss: 0.1390 - x_pred_loss: 0.1288 - z_mean_log_var_loss: 0.0185 - x_pred_categorical_accuracy: 0.9516 - x_pred_vae_anneal_metric: 0.5548 - val_loss: 1.3013 - val_x_pred_loss: 1.2896 - val_z_mean_log_var_loss: 0.0212 - val_x_pred_categorical_accuracy: 0.9200 - val_x_pred_vae_anneal_metric: 0.5548 - 327s/epoch - 3ms/sample
+Current vae annealer weight is 0.6082590307465143
+Epoch 15/30
+110144/110144 - 346s - loss: 0.1267 - x_pred_loss: 0.1166 - z_mean_log_var_loss: 0.0166 - x_pred_categorical_accuracy: 0.9560 - x_pred_vae_anneal_metric: 0.6083 - val_loss: 1.2239 - val_x_pred_loss: 1.2175 - val_z_mean_log_var_loss: 0.0105 - val_x_pred_categorical_accuracy: 0.9245 - val_x_pred_vae_anneal_metric: 0.6083 - 346s/epoch - 3ms/sample
+Current vae annealer weight is 0.6592603884513855
+Epoch 16/30
+110144/110144 - 350s - loss: 0.1170 - x_pred_loss: 0.1087 - z_mean_log_var_loss: 0.0125 - x_pred_categorical_accuracy: 0.9589 - x_pred_vae_anneal_metric: 0.6593 - val_loss: 1.2675 - val_x_pred_loss: 1.2611 - val_z_mean_log_var_loss: 0.0096 - val_x_pred_categorical_accuracy: 0.9218 - val_x_pred_vae_anneal_metric: 0.6593 - 350s/epoch - 3ms/sample
+Current vae annealer weight is 0.7068222210935676
+Epoch 17/30
+110144/110144 - 349s - loss: 0.1129 - x_pred_loss: 0.1048 - z_mean_log_var_loss: 0.0113 - x_pred_categorical_accuracy: 0.9608 - x_pred_vae_anneal_metric: 0.7068 - val_loss: 1.2748 - val_x_pred_loss: 1.2669 - val_z_mean_log_var_loss: 0.0111 - val_x_pred_categorical_accuracy: 0.9214 - val_x_pred_vae_anneal_metric: 0.7068 - 349s/epoch - 3ms/sample
+Current vae annealer weight is 0.7502601055951177
+Epoch 18/30
+110144/110144 - 349s - loss: 0.1291 - x_pred_loss: 0.1191 - z_mean_log_var_loss: 0.0133 - x_pred_categorical_accuracy: 0.9566 - x_pred_vae_anneal_metric: 0.7503 - val_loss: 1.6505 - val_x_pred_loss: 1.6343 - val_z_mean_log_var_loss: 0.0217 - val_x_pred_categorical_accuracy: 0.8986 - val_x_pred_vae_anneal_metric: 0.7503 - 349s/epoch - 3ms/sample
+Current vae annealer weight is 0.789181706522253
+Epoch 19/30
+110144/110144 - 327s - loss: 0.1339 - x_pred_loss: 0.1192 - z_mean_log_var_loss: 0.0187 - x_pred_categorical_accuracy: 0.9563 - x_pred_vae_anneal_metric: 0.7892 - val_loss: 1.1379 - val_x_pred_loss: 1.1255 - val_z_mean_log_var_loss: 0.0158 - val_x_pred_categorical_accuracy: 0.9302 - val_x_pred_vae_anneal_metric: 0.7892 - 327s/epoch - 3ms/sample
+Current vae annealer weight is 0.8234647252208833
+Epoch 20/30
+110144/110144 - 347s - loss: 0.1230 - x_pred_loss: 0.1098 - z_mean_log_var_loss: 0.0161 - x_pred_categorical_accuracy: 0.9597 - x_pred_vae_anneal_metric: 0.8235 - val_loss: 1.2034 - val_x_pred_loss: 1.1921 - val_z_mean_log_var_loss: 0.0138 - val_x_pred_categorical_accuracy: 0.9260 - val_x_pred_vae_anneal_metric: 0.8235 - 347s/epoch - 3ms/sample
+Current vae annealer weight is 0.8532096601986177
+Epoch 21/30
+110144/110144 - 348s - loss: 0.1373 - x_pred_loss: 0.1204 - z_mean_log_var_loss: 0.0198 - x_pred_categorical_accuracy: 0.9562 - x_pred_vae_anneal_metric: 0.8532 - val_loss: 1.3005 - val_x_pred_loss: 1.2861 - val_z_mean_log_var_loss: 0.0169 - val_x_pred_categorical_accuracy: 0.9202 - val_x_pred_vae_anneal_metric: 0.8532 - 348s/epoch - 3ms/sample
+Current vae annealer weight is 0.8786811621082631
+Epoch 22/30

@@ -3,6 +3,7 @@ import numpy as np
 import pickle as pkl
 from rdkit.Chem import AllChem as Chem
 import logging
+from rdkit.Chem import Descriptors
 
 logging.getLogger('autoencoder')
 logging.getLogger().setLevel(20)
@@ -202,6 +203,56 @@ def make_charset(smi_file, char_file):
 
     return
 
+def hydrogenate_smiles(smiles):
+    """ Create the H-rich SMILES string from the H-lean SMILES string.
+    Parameters:
+        lean_smiles (str): a SMILES string containing double/triple bonds.
+    Returns:
+        h_rich_smiles (str): a SMILES string with single bonds.
+    """
+    REDUCIBLE_ATOMIC_NUMS = {5,6,7,8,15,16}
+    if smiles:
+        mol = Chem.MolFromSmiles(smiles)
+
+        # Convert double bonds between chosen elements to single bonds
+        if mol:
+            Chem.Kekulize(mol, clearAromaticFlags=True)
+            for bond in mol.GetBonds():
+                atom1 = bond.GetBeginAtom()
+                atom2 = bond.GetEndAtom()
+                if atom1.GetAtomicNum() in REDUCIBLE_ATOMIC_NUMS and atom2.GetAtomicNum() in REDUCIBLE_ATOMIC_NUMS:
+                    if bond.GetBondType() == Chem.BondType.DOUBLE or bond.GetBondType() == Chem.BondType.TRIPLE:
+                        bond.SetBondType(Chem.BondType.SINGLE)
+                        bond.SetStereo(Chem.BondStereo.STEREONONE)
+        else:
+            print(f'Could not initialise molecule: {smiles}.')
+            return None
+        try:
+            Chem.SanitizeMol(mol)
+        except Exception:
+            return None
+    else:
+        print(f"No SMILES string provided.")
+        return None
+    
+    h_rich_smiles = Chem.MolToSmiles(mol)
+    return h_rich_smiles
+
+def H2_properties(smiles):
+    if smiles:
+        mol = Chem.MolFromSmiles(smiles)
+        if mol:
+            nH_lean = mol.GetNumAtoms(onlyExplicit=False) - mol.GetNumHeavyAtoms()
+            mw_lean = Descriptors.MolWt(mol)
+
+        h_rich_smiles = hydrogenate_smiles(smiles)
+        mol_rich = Chem.MolFromSmiles(h_rich_smiles)
+        if mol_rich:
+            nH_rich = mol_rich.GetNumAtoms(onlyExplicit=False) - mol_rich.GetNumHeavyAtoms()
+            mw_rich = Descriptors.MolWt(mol_rich)
+        pwt = 100 * ((mw_rich - mw_lean) / mw_rich)
+        Delta_H = nH_rich - nH_lean
+    return pwt, Delta_H
 
 # =================
 # data parsing io functions

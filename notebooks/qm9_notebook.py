@@ -18,7 +18,7 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 os.chdir(SCRIPT_DIR)                                   # make relative paths behave like the notebook
 MODELS_DIR = "../models"                               # relative to SCRIPT_DIR; edit if needed
 OUT_DIR = os.path.join(SCRIPT_DIR, "qm9_outputs")      # figures / molecule grids are saved here
-SHOW_PLOTS = True                                      # False = only save PNGs, never open windows
+SHOW_PLOTS = False                                      # False = only save PNGs, never open windows
 os.makedirs(OUT_DIR, exist_ok=True)
  
 # tensorflow backend (environment variables must be set before TF / keras are imported)
@@ -98,7 +98,7 @@ def save_mol_grid(mols, name, legends=None, mols_per_row=5, sub_img_size=(250, 2
 # Load models
 # ----------------------------------------------------------------------------------------------
 vae = VAEUtils(directory=os.path.join(MODELS_DIR, 'qm9'))
-vae_properties = VAEUtils(directory=os.path.join(MODELS_DIR, 'qm9_properties'))
+#vae_properties = VAEUtils(directory=os.path.join(MODELS_DIR, 'qm9_properties'))
  
  
 ######################
@@ -128,8 +128,8 @@ def eval_model(model):
  
 print("Generative Model Metrics without property prediction:")
 eval_model(vae)
-print("Generative Model Metrics with property prediction:")
-eval_model(vae_properties)
+#print("Generative Model Metrics with property prediction:")
+#eval_model(vae_properties)
  
  
 #####################################
@@ -285,8 +285,8 @@ def pca_latent_vis(vae_model, prop_opt, title, name):
 pca_latent_vis(vae, "lumo", "VAE only", "pca_vae_lumo")
 pca_latent_vis(vae_properties, "lumo", "VAE with property prediction", "pca_vae_properties_lumo")
  
-pca_latent_vis(vae, "homo", "VAE only", "pca_vae_homo")
-pca_latent_vis(vae_properties, "homo", "VAE with property prediction", "pca_vae_properties_homo")
+#pca_latent_vis(vae, "homo", "VAE only", "pca_vae_homo")
+#pca_latent_vis(vae_properties, "homo", "VAE with property prediction", "pca_vae_properties_homo")
  
  
 #####################################################################
@@ -416,11 +416,11 @@ print(f"lumo Mean MAE (eV) = {(np.abs(y_lumo_mean - prop_df['lumo'].to_numpy()))
 print(f"r2 Mean MAE (A^2) = {(np.abs(y_r2_mean - prop_df['r2'].to_numpy())).mean()}")
  
 # MAEs using the property prediction model from the property VAE
-y_vae = vae_properties.predict_prop_Z(Z, standardized=True)
-print("MAEs from property VAE:")
-print(f"homo VAE MAE (eV) = {(np.abs(y_vae[:, 0] - prop_df['homo'].to_numpy())).mean() * hartree_to_electronvolt_scale}")
-print(f"lumo VAE MAE (eV) = {(np.abs(y_vae[:, 1] - prop_df['lumo'].to_numpy())).mean() * hartree_to_electronvolt_scale}")
-print(f"r2 VAE MAE (A^2) = {(np.abs(y_vae[:, 2] - prop_df['r2'].to_numpy())).mean()}")
+#y_vae = vae_properties.predict_prop_Z(Z, standardized=True)
+#print("MAEs from property VAE:")
+#print(f"homo VAE MAE (eV) = {(np.abs(y_vae[:, 0] - prop_df['homo'].to_numpy())).mean() * hartree_to_electronvolt_scale}")
+#print(f"lumo VAE MAE (eV) = {(np.abs(y_vae[:, 1] - prop_df['lumo'].to_numpy())).mean() * hartree_to_electronvolt_scale}")
+#print(f"r2 VAE MAE (A^2) = {(np.abs(y_vae[:, 2] - prop_df['r2'].to_numpy())).mean()}")
  
  
 ##################################################################

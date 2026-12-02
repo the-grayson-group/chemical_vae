@@ -50,7 +50,13 @@ from functools import partial
 from keras.layers import Lambda
 # from tensorflow.compat.v1.keras.layers import Lambda
 
-
+def freeze_layers(model,prefixes):
+    frozen = []
+    for layer in model.layers:
+        if any(layer.name.startswith(p) for p in prefixes):
+            layer.trainable = False
+            frozen.append(layer.name)
+    print('Frozen layers in {}: {}'.format(model.name, frozen))
 
 def vectorize_data(params):
     # @out : Y_train /Y_test : each is list of datasets.
@@ -165,6 +171,8 @@ def vectorize_data(params):
 
 
 def load_models(params):
+    load_gen = params.get('load_gen', False)
+    load_prop = params.get('load_prop', False)
 
     def identity(x):
         return tf.identity(x)
@@ -172,12 +180,13 @@ def load_models(params):
     # def K_params with kl_loss_var
     kl_loss_var = K.variable(params['kl_loss_weight'])
 
-    if params['reload_model'] == True:
+    if load_gen == True:
         encoder = load_encoder(params)
         decoder = load_decoder(params)
     else:
         encoder = encoder_model(params)
         decoder = decoder_model(params)
+    
 
     x_in = encoder.inputs[0]
 
@@ -196,7 +205,7 @@ def load_models(params):
     AE_only_model = Model(x_in, model_outputs)
 
     if params['do_prop_pred']:
-        if params['reload_model'] == True:
+        if load_prop == True:
             property_predictor = load_property_predictor(params)
         else:
             property_predictor = property_predictor_model(params)
@@ -246,6 +255,26 @@ def main_no_prop(params):
 
     X_train, X_test = vectorize_data(params)
     AE_only_model, encoder, decoder, kl_loss_var = load_models(params)
+    print(f"AE model only summary: {AE_only_model.summary()}")
+    
+    # Freeze layers if specified
+    if params.get('freeze_prefixes'):
+        freeze_layers(encoder,params['freeze_prefixes'])
+        freeze_layers(decoder,params['freeze_prefixes'])
+        print(f"AE only model trainable weights and info after any freezing: {AE_only_model.summary()}")
+
+    # BatchNorm freezing experiment: layers listed in freeze_bn_layers are frozen, bn_check_layers are printed before/after training
+    #freeze_bn_layers = params.get('freeze_bn_layers',[])  # e.g. ["encoder_norm0"]
+    #bn_check_layers = params.get('bn_check_layers',[])    # e.g. ["encoder_norm0","encoder_norm1"] (norm1 left unfrozen as a control)
+    #for name in freeze_bn_layers:
+    #    encoder.get_layer(name).trainable = False
+    #print('Trainable weight tensors in AE_only_model:',len(AE_only_model.trainable_weights))
+    #def bn_snapshot():
+    #    return {name:[w.copy() for w in encoder.get_layer(name).get_weights()] for name in bn_check_layers}
+    #bn_before = bn_snapshot()
+    #for name in bn_check_layers:
+    #    layer = encoder.get_layer(name)
+    #    print(name,'trainable =',layer.trainable,'| trainable weights:',[w.name for w in layer.trainable_weights],'| non-trainable weights:',[w.name for w in layer.non_trainable_weights])
 
     # compile models
     if params['optim'] == 'adam':
@@ -302,6 +331,12 @@ def main_no_prop(params):
                     verbose=keras_verbose,
                     validation_data=[ X_test, model_test_targets]
                     )
+
+    # Check if batch norm layer params change after training
+    #bn_after = bn_snapshot()
+    #for name in bn_check_layers:
+    #    for w, b, a in zip(encoder.get_layer(name).weights,bn_before[name],bn_after[name]):
+    #        print(name,w.name,'max abs change =',np.abs(a-b).max())
 
     encoder.save(params['encoder_weights_file'], save_format='h5', include_optimizer=True)
     decoder.save(params['decoder_weights_file'], save_format='h5', include_optimizer=True)

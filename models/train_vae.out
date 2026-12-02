@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/jw4059/.conda/envs/chemvae_tf2/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/jw4059/.conda/envs/chemvae_tf2/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/mnt/jw4059-XDrive/Chemistry/ResearchProjects/MNGrayson/UR_data/26-27/Joe_Westwood/chemical_vae/chemvae/train_vae.py", line 452, in <module>
+    params = hyperparameters.load_params(args['exp_file'])
+  File "/mnt/jw4059-XDrive/Chemistry/ResearchProjects/MNGrayson/UR_data/26-27/Joe_Westwood/chemical_vae/chemvae/hyperparameters.py", line 8, in load_params
+    hyper_p = json.loads(open(param_file).read(),
+FileNotFoundError: [Errno 2] No such file or directory: 'exp.json'

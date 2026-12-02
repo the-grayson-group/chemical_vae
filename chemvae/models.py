@@ -111,7 +111,8 @@ def load_encoder(params):
     # encoder.load_weights(params['encoder_weights_file'])
     # return encoder
     # !# not sure if this is the right format
-    return load_model(params['encoder_weights_file'])
+    print(f"Encoder parameter keys, value: {params.keys(), params.values()}" for params in params.items())
+    return load_model(params.get('encoder_init_file', params['encoder_weights_file']))
 
 
 # ===========================================
@@ -299,4 +300,4 @@ def property_predictor_model(params):
 
 
 def load_property_predictor(params):
-    return load_model(params['prop_pred_weights_file'])
+    return load_model(params.get('prop_pred_init_file',params['prop_pred_weights_file']))
